@@ -28,7 +28,7 @@
         "/^androidx\\.compose/",
         "/^androidx\\.activity:activity-compose$/",
         "/^org\\.jetbrains\\.androidx\\.navigation:navigation-compose$/",
-        "/^org\\.jetbrains\\.kotlin\\.plugin\\.compose$/"
+        "/^org\\.jetbrains\\.kotlin\\.plugin\\.compose(:|$)/"
       ],
       "automerge": false
     },
