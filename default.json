@@ -22,6 +22,13 @@
       "minimumReleaseAge": "30 days"
     },
     {
+      "description": "The JDK moves as one PR, first in line. Adoptium's java-jdk (a setup-java java-version) and the eclipse-temurin images are the same release, and a security respin such as 25.0.5.1 (Java4Shell) must not wait behind other updates: prPriority puts it ahead of every PR Renovate holds back under prConcurrentLimit. The group name matches no version-catalog variable (see the README's groupName warning).",
+      "matchDatasources": ["java-version", "docker"],
+      "matchPackageNames": ["java-jdk", "java-jre", "eclipse-temurin"],
+      "groupName": "temurin-jdk",
+      "prPriority": 10
+    },
+    {
       "description": "Never auto-merge Compose. A green CI run does not cover layout, so these need a WASM-preview or roborazzi look before they land. Overrides the non-major automerge rule above.",
       "matchPackageNames": [
         "/^org\\.jetbrains\\.compose/",
