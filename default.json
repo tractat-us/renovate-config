@@ -50,6 +50,11 @@
       "prPriority": 10
     },
     {
+      "description": "Kotlin moves as one PR. The Kotlin Gradle plugins, the compiler plugins and kotlin-stdlib/kotlin-test are one release, and a build that mixes their versions fails. A catalog's shared `kotlin` version variable already groups them, but a repo that writes plugin versions inline (fgn's build.gradle.kts) got one PR per plugin, each red alone (fgn#370, #371, #382). kotlinx libraries version separately and are not matched. The group name matches no version-catalog variable (see the README's groupName warning). Sits above the Compose rule, which still keeps the Compose compiler plugin, and so any group holding it, out of auto-merge.",
+      "matchPackageNames": ["/^org\\.jetbrains\\.kotlin(\\.|:|$)/"],
+      "groupName": "kotlin-toolchain"
+    },
+    {
       "description": "Never auto-merge Compose. A green CI run does not cover layout, so these need a WASM-preview or roborazzi look before they land. Overrides the non-major automerge rule above.",
       "matchPackageNames": [
         "/^org\\.jetbrains\\.compose/",
