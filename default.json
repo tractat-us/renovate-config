@@ -61,6 +61,16 @@
       "automerge": false
     },
     {
+      "description": "Never auto-merge the tools that hold a deploy or signing credential. A green CI run says nothing about what a new release does with the credential, so a person reads the bump first. Covers the flyctl action and the flyctl it installs. Overrides the non-major automerge rule above.",
+      "matchPackageNames": [
+        "superfly/flyctl-actions",
+        "superfly/flyctl",
+        "android-actions/setup-android",
+        "webfactory/ssh-agent"
+      ],
+      "automerge": false
+    },
+    {
       "description": "AGP majors are disruptive (Kotlin/Compose compat, deprecations). Don't open a PR until someone ticks the box on the Dependency Dashboard.",
       "matchPackageNames": [
         "com.android.application",

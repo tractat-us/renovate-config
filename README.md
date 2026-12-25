@@ -47,6 +47,7 @@ Renovate stops opening PRs on that repo entirely.
 | Skip `us.tractat.**` | Our own packages are published by us, on our schedule; Renovate cloud has no credentials for them anyway. |
 | 30-day hold on the Gradle wrapper | Lets AGP/Kotlin compatibility settle before we move. |
 | Never auto-merge Compose | A green CI run doesn't check layout. These need a WASM-preview or roborazzi look first. |
+| Never auto-merge the deploy and signing tools (`flyctl`, `setup-android`, `ssh-agent`) | They handle credentials, and a green CI run doesn't show what a new release does with one. Someone reads the bump first. |
 | AGP majors need dashboard approval | No PR opens until someone ticks the box, because the fallout (Kotlin/Compose compat, deprecations) is wide. |
 | One `temurin-jdk` group, first in line | Adoptium's `java-jdk` (setup-java), the `eclipse-temurin` images and a `.sdkmanrc`'s Temurin id move in one PR, created ahead of anything `prConcurrentLimit` holds back. `.sdkmanrc` is read by a regex manager against SDKMAN's own list (`custom.sdkman-java`), since Renovate has no SDKMAN manager. |
 
